@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>محاضرات الأشعة - وضعيات التصوير (القص والأضلاع)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #ffffff;
+            --text-color: #202124;
+            --accent-color: #0056b3;
+            --trans-bg: #f8f9fa;
+            --trans-border: #0056b3;
+            --nav-bg: #f8f9fa;
+            --highlight: #e8f0fe;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Roboto', 'Cairo', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            padding-bottom: 90px;
+            min-height: 100vh;
+            overscroll-behavior-y: none;
+        }
+
+        .content-container {
+            padding: 20px 20px;
+            max-width: 800px;
+            margin: 0 auto;
+            direction: ltr;
+        }
+
+        .text-block {
+            margin-bottom: 25px;
+            border-bottom: 1px dashed #ddd;
+            padding-bottom: 15px;
+        }
+
+        .title-text {
+            font-weight: bold;
+            font-size: 1.6rem;
+            color: #000;
+            margin-bottom: 15px;
+            display: block;
+            border-bottom: 3px solid var(--accent-color);
+            padding-bottom: 10px;
+            direction: ltr;
+        }
+
+        .sub-title {
+            font-weight: bold;
+            font-size: 1.4rem;
+            color: var(--accent-color);
+            margin-top: 20px;
+            margin-bottom: 10px;
+            display: block;
+            direction: ltr;
+        }
+
+        .english-paragraph {
+            line-height: 2.0;
+            font-size: 1.25rem;
+            color: #333;
+            margin-bottom: 8px;
+            text-align: left;
+        }
+
+        .interactive-word {
+            cursor: pointer;
+            border-bottom: 1px dotted #999;
+            transition: background 0.2s;
+        }
+        .interactive-word:hover {
+            background-color: #e3f2fd;
+            color: var(--accent-color);
+        }
+        .interactive-word:active {
+            background-color: var(--accent-color);
+            color: white;
+        }
+
+        .toggle-trans-btn {
+            background: none;
+            border: none;
+            color: #666;
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.95rem;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 5px 0;
+            direction: rtl;
+            width: 100%;
+            transition: color 0.2s;
+        }
+        
+        .toggle-trans-btn:hover {
+            color: var(--accent-color);
+        }
+
+        .inline-translation {
+            display: none;
+            background-color: var(--trans-bg);
+            color: #000;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 5px;
+            border-right: 4px solid var(--trans-border);
+            font-family: 'Cairo', sans-serif;
+            font-size: 1.15rem;
+            line-height: 1.6;
+            direction: rtl;
+            text-align: justify;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        .lecture-image-container {
+            width: 100%;
+            margin: 20px 0;
+            text-align: center;
+        }
+        .lecture-image {
+            max-width: 100%;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border: 1px solid #eee;
+        }
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 70px;
+            background-color: var(--nav-bg);
+            border-top: 1px solid #e0e0e0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+            box-shadow: 0 -4px 15px rgba(0,0,0,0.05);
+            z-index: 1000;
+            direction: rtl;
+        }
+
+        .nav-btn {
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 50px;
+            font-family: 'Cairo', sans-serif;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        .nav-btn:disabled {
+            background-color: #e0e0e0;
+            color: #999;
+            box-shadow: none;
+        }
+        .page-counter {
+            font-family: 'Cairo', sans-serif;
+            font-weight: bold;
+            color: #555;
+            background: #e9ecef;
+            padding: 5px 15px;
+            border-radius: 15px;
+        }
+
+        .sheet-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5); z-index: 2000;
+            opacity: 0; visibility: hidden; transition: all 0.3s;
+            display: flex; align-items: flex-end;
+        }
+        .sheet-overlay.active { opacity: 1; visibility: visible; }
+        .sheet-content {
+            background: white; width: 100%; padding: 25px;
+            border-top-left-radius: 25px; border-top-right-radius: 25px;
+            transform: translateY(100%); transition: transform 0.3s;
+            text-align: center;
+        }
+        .sheet-overlay.active .sheet-content { transform: translateY(0); }
+        
+        .selected-word-box {
+            background-color: #e3f2fd;
+            border: 1px solid #bbdefb;
+            padding: 15px; border-radius: 12px;
+            margin-top: 10px;
+        }
+        .sw-container {
+            display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 5px;
+        }
+        .audio-btn {
+            background: none; border: none; cursor: pointer; font-size: 1.5rem; color: var(--accent-color);
+        }
+        .sw-english {
+            font-family: 'Roboto', sans-serif; font-weight: bold; font-size: 1.4rem; color: var(--accent-color);
+        }
+        .sw-arabic {
+            font-family: 'Cairo', sans-serif; font-size: 1.3rem; color: #333; font-weight: bold; display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="content-container" id="contentArea"></div>
+
+    <div class="bottom-nav">
+        <button class="nav-btn" id="nextBtn" onclick="changePage(1)">التالي &#8592;</button>
+        <div class="page-counter" id="pageIndicator">1 / 9</div>
+        <button class="nav-btn" id="prevBtn" onclick="changePage(-1)">&#8594; السابق</button>
+    </div>
+
+    <!-- Bottom Sheet للكلمات الفردية -->
+    <div class="sheet-overlay" id="sheetOverlay" onclick="closeSheet(event)">
+        <div class="sheet-content">
+            <div style="font-family:'Cairo'; color:#666; margin-bottom:10px;">معنى الكلمة:</div>
+            <div id="selectedWordBox" class="selected-word-box">
+                <div class="sw-container">
+                    <span id="swEnglish" class="sw-english"></span>
+                    <button id="audioBtn" class="audio-btn" onclick="playAudio()">🔊</button>
+                </div>
+                <span id="swArabic" class="sw-arabic"></span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- القاموس الشامل (طبي وعام) ---
+        const dictionary = {
+            "the": "الـ", "of": "من/لـ", "in": "في", "and": "و", "is": "هو/يكون", "are": "هم/يكونون",
+            "to": "إلى/لـ", "a": "أداة تنكير", "an": "أداة تنكير", "with": "مع", "without": "بدون",
+            "or": "أو", "by": "بواسطة", "that": "الذي/ذلك", "which": "الذي/التي", "this": "هذا",
+            "these": "هؤلاء/هذه", "it": "هو/هي", "can": "يمكن", "be": "يكون", "from": "من",
+            "for": "لأجل", "on": "على", "so": "لذلك", "such": "مثل", "as": "كـ/مثل", "at": "عند/في",
+            "but": "لكن", "what": "ماذا/ما", "you": "أنت", "do": "تفعل", "because": "لأن", "some": "بعض",
+            "when": "عندما", "where": "أين/حيث", "all": "الكل", "any": "أي", "not": "لا/ليس",
+            "often": "غالباً", "although": "رغم أن", "hence": "وبالتالي", "even": "حتى", "about": "تقريباً/حول",
+            "its": "الخاص به", "their": "الخاص بهم", "has": "لديه/يملك", "have": "لدينا/يملكون", "does": "يفعل",
+            "let's": "دعنا", "say": "يقول/لنقل", "between": "بين", "now": "الآن", "just": "فقط",
+            "later": "لاحقاً", "only": "فقط", "if": "إذا/لو", "we": "نحن", "us": "نحن (ضمير)", "let": "دع",
+            "into": "إلى داخل", "how": "كيف", "no": "لا", "other": "آخر", "will": "سوف", "after": "بعد",
+            "before": "قبل", "while": "بينما", "during": "أثناء", "then": "ثم/بعد ذلك", "than": "من (للمقارنة)",
+            "very": "جداً/كلش", "more": "أكثر", "less": "أقل", "most": "معظم/الأكثر", "much": "بهواية/كثير",
+            
+            // مصطلحات طبية وعامة
+            "rao": "مائل أمامي أيمن (RAO)", "position": "وضعية", "sternum": "عظم القص",
+            "clinical": "سريري", "indications": "دواعي الاستعمال", "pathology": "أمراض (باثولوجي)",
+            "including": "يشمل/يتضمن", "fractures": "كسور", "inflammatory": "التهابي", "processes": "عمليات",
+            "technical": "تقني", "factors": "عوامل", "minimum": "أدنى/أقل شي", "sid": "مسافة المصدر للصورة (SID)",
+            "inches": "إنشات", "cm": "سم", "ir": "مستقبل الصورة (IR)", "size": "حجم",
+            "lengthwise": "بالطول", "crosswise": "بالعرض", "grid": "شبكة (كريد)",
+            "exposure": "تعرض (إشعاعي)", "breathing": "تنفس", "technique": "تقنية",
+            "analog": "تناظري", "digital": "رقمي", "systems": "أنظمة", "range": "نطاق/مدى",
+            "shielding": "تدريع/حماية", "shield": "احمي/درع", "radiosensitive": "حساس للإشعاع",
+            "tissues": "أنسجة", "outside": "خارج/برة", "region": "منطقة", "interest": "اهتمام",
+            "patient": "مريض", "erect": "واكف/منتصب", "preferred": "مفضل", "semiprone": "شبه منبطح",
+            "slight": "خفيف/قليل", "rotation": "دوران/فرة", "right": "يمين/أيمن", "arm": "ذراع/إيد",
+            "down": "جوة/لأسفل", "side": "جانب", "left": "يسار/أيسر", "up": "فوك/لأعلى",
+            "part": "جزء", "oblique": "مائل", "toward": "باتجاه", "align": "حاذي/رتب",
+            "long": "طويل", "axis": "محور", "cr": "شعاع مركزي (CR)", "midline": "خط الوسط",
+            "table": "طاولة/سدية", "upright": "واكف/عمودي", "bucky": "بوكي", "place": "خلي/حط",
+            "top": "أعلى/فوك", "jugular": "وداجي", "notch": "ثلمة", "perpendicular": "عمودي",
+            "directed": "موجه", "center": "مركز/نص", "midway": "بالنص/منتصف المسافة",
+            "xiphoid": "رهابي", "process": "ناتئ", "recommended": "موصى بيه",
+            "collimation": "تحديد الشعاع (كوليميشن)", "narrow": "ضيق", "field": "حقل",
+            "respiration": "تنفس", "orthostatic": "وقوفي", "performed": "يتسوى/يُجرى",
+            "cooperate": "يتعاون", "possible": "ممكن", "suspend": "وقف/اقطع", "expiration": "زفير",
+            "inspiration": "شهيق", "requires": "يحتاج/يتطلب", "time": "وقت", "low": "ناصي/قليل",
+            "ma": "ملي أمبير (mA)", "produce": "ينتج", "blurring": "تغويش/ضبابية", "overlying": "متراكب/الفوكاها",
+            "structures": "تراكيب", "note": "ملاحظة", "large": "كبير", "deep-chested": "صدره عميق",
+            "thorax": "صدر", "thin-chested": "صدره نحيف", "shift": "يزيح/يحرك", "vertebral": "فقري",
+            "column": "عمود", "superimposed": "متراكب/صاير فوك", "homogeneous": "متجانس",
+            "heart": "قلب", "shadow": "ظل", "amount": "كمية", "determined": "يتحدد/ينعرف",
+            "hand": "إيد", "spinous": "شوكي", "points": "نقاط", "viewed": "ينشاف/يُرى",
+            "tube": "أنبوب/تيوب", "adaptation": "تكييف/تعديل", "obtained": "نحصل عليه/ينجاب",
+            "lpo": "مائل خلفي أيسر (LPO)", "condition": "حالة", "permit": "يسمح", "trauma": "رضوض/إصابة",
+            "cannot": "ما يكدر/لا يمكن", "rotated": "مفتر/مدور", "angling": "تميل/تزوي", "across": "عبر/على طول",
+            "project": "يسقط", "lateral": "جانبي", "onto": "على", "fig": "شكل",
+            "inset": "مربع داخلي", "portable": "متنقل/متحرك", "placed": "محطوط/ينحط",
+            "stretcher": "سدية/نقالة", "tabletop": "سطح الطاولة", "prevent": "يمنع", "cutoff": "قطع/قص",
+            "evaluation": "تقييم", "criteria": "معايير", "anatomy": "تشريح", "demonstrated": "موضح/مبين",
+            "visualized": "ينشاف/مرئي", "correct": "صحيح/مضبوط", "alongside": "بجانب/بصف",
+            "superimposition": "تراكب", "vertebrae": "فقرات", "distortion": "تشويه", "area": "منطقة",
+            "optimal": "مثالي", "contrast": "تباين", "density": "كثافة", "brightness": "سطوع",
+            "outline": "مخطط/حدود", "through": "خلال", "ribs": "أضلاع", "lung": "رئة",
+            "bony": "عظمي", "margins": "حواف", "appear": "يظهر/يبين", "sharp": "حاد/واضح",
+            "markings": "علامات", "blurred": "مغوش", "motion": "حركة", "suspended": "موقوف/مقطوع",
+            "depressed": "منخسف/منضغط", "sternal": "قصي", "recumbent": "مستلقي", "standing": "واكف",
+            "seated": "كاعد", "shoulders": "أكتاف", "arms": "أذرع", "drawn": "مسحوب", "back": "للخلف/ظهر",
+            "lying": "نايم/مستلقي", "keeping": "حفظ/إبقاء", "ensure": "يضمن/يتأكد", "true": "حقيقي/مضبوط",
+            "reduce": "يقلل", "magnification": "تكبير", "caused": "مسبب", "increased": "زايد",
+            "object": "جسم", "distance": "مسافة", "oid": "OID", "unable": "غير قادر/ما يكدر",
+            "larger": "أكبر", "compensate": "يعوض", "pendulous": "متدلي", "breasts": "أثداء",
+            "female": "أنثى/نسائي", "held": "ممسوك/مزموم", "wide": "عريض", "bandage": "باندج/ضمادة",
+            "necessary": "ضروري", "horizontal": "أفقي", "supine": "مستلقي على ظهره", "warrants": "يستوجب/يستدعي",
+            "modification": "تعديل", "entire": "كامل", "minimal": "أقل شي", "overlap": "تداخل",
+            "following": "التالي", "humeri": "عظام العضد", "lower": "سفلي/جوة", "aspect": "جانب/منظر",
+            "obscured": "محجوب/مخفي", "indicated": "مؤشر/مبين", "pa": "خلفي أمامي (PA)",
+            "sternoclavicular": "قصي ترقوي", "joints": "مفاصل", "joint": "مفصل", "subluxation": "خلع جزئي",
+            "prone": "منبطح (على بطنه)", "pillow": "مخدة/وسادة", "turned": "مدار/مفتر", "beside": "بجانب/بصف",
+            "midsagittal": "سهمي وسطي", "allow": "اسمح/خلي", "distal": "بعيد (قاصي)", "vertebra": "فقرة",
+            "prominens": "بارزة", "level": "مستوى", "collimate": "حدد الشعاع", "uniform": "منتظم/متساوي",
+            "manubrium": "قبضة القص", "medial": "إنسي (داخلي)", "portion": "جزء", "clavicles": "ترقوة",
+            "equal": "متساوي", "both": "كلا/اثنينهم", "sides": "جانبين", "anterior": "أمامي",
+            "lao": "مائل أمامي أيسر (LAO)", "images": "صور", "separation": "انفصال", "visualizes": "يوضح/يراوي",
+            "downside": "الجانب السفلي (الناصي)", "closest": "أقرب", "spine": "عمود فقري",
+            "radiograph": "صورة شعاعية", "obliquity": "ميلان", "upside": "الجانب العلوي (الفوك)",
+            "front": "أمام/كبال", "opposite": "معاكس/مقابل", "behind": "خلف/ورا", "posterior": "خلفي",
+            "foreshortened": "مقصّر (بالمنظور)", "diaphragm": "حجاب حاجز", "bilateral": "ثنائي الجانب",
+            "examination": "فحص", "minimize": "يقلل لأدنى حد", "anteriorly": "للأمام", "remove": "يزيل/يوخر",
+            "scapulae": "ألواح الكتف", "fields": "حقول", "raise": "ارفع", "chin": "ذقن",
+            "upper": "علوي/فوك", "look": "باوع/انظر", "straight": "عدل/مباشرة", "ahead": "للأمام",
+            "iliac": "حرقفي", "crest": "عرف", "cut": "مقطوع", "off": "منفصل/إيقاف", "unilateral": "أحادي الجانب",
+            "study": "دراسة/فحص", "narrow": "ضيق", "chest": "صدر", "dimensions": "أبعاد",
+            "smaller": "أصغر", "evident": "واضح/مبين", "dense": "كثيف", "abdominal": "بطني",
+            "organs": "أعضاء", "injuries": "إصابات", "routine": "روتيني", "series": "سلسلة (صور)",
+            "rule": "يستبعد", "respiratory": "تنفسي", "dysfunctions": "اختلالات وظيفية", "pneumothorax": "استرواح الصدر (هواء بالصدر)",
+            "white": "أبيض", "arrows": "أسهم", "hemothorax": "تدمي الصدر (دم بالصدر)", "black": "أسود",
+            "accompany": "يرافق/يصاحب", "specific": "محدد", "cavity": "تجويف", "outer": "خارجي",
+            "bottom": "أسفل/كعب", "axillary": "إبطي", "affected": "مصاب/متأثر", "site": "موقع",
+            "elevated": "مرفوع/معلق", "extend": "مد/ابسط", "flex": "اثني/اطوي", "knee": "ركبة",
+            "help": "يساعد", "maintain": "يحافظ", "support": "اسند/ادعم", "blocks": "بلوكات/مساند",
+            "needed": "محتاج/مطلوب", "departmental": "خاص بالقسم", "routines": "روتينات", "well-collimated": "محدد زين (الشعاع)",
+            "self-superimposition": "تراكب ذاتي", "accurate": "دقيق/مضبوط"
+        };
+
+        const pages = [
+            // Slide 1
+            {
+                content: [
+                    {
+                        text: "RAO POSITION: STERNUM",
+                        trans: "وضعية مائل أمامي أيمن (RAO): عظم القص",
+                        isTitle: true
+                    },
+                    {
+                        text: "Clinical Indications",
+                        trans: "دواعي الاستعمال السريرية",
+                        isSubTitle: true
+                    },
+                    {
+                        text: "• Pathology of the sternum, including fractures and inflammatory processes",
+                        trans: "• أمراض عظم القص، تشمل الكسور والعمليات الالتهابية"
+                    },
+                    {
+                        type: 'image',
+                        src: 'figure_rao_sternum.jpg'
+                    },
+                    {
+                        text: "Technical Factors",
+                        trans: "العوامل التقنية",
+                        isSubTitle: true
+                    },
+                    {
+                        text: "• Minimum SID is 40 inches (102 cm).",
+                        trans: "• أقل مسافة (SID) هي 40 إنش (102 سم)."
+                    },
+                    {
+                        text: "• IR size—24 × 30 cm (10 × 12 inches), lengthwise",
+                        trans: "• حجم مستقبل الصورة (IR)—24 × 30 سم، بالطول"
+                    },
+                    {
+                        text: "• Grid\n• 2- to 3-second exposure if breathing technique is used\n• Analog—65 to 75 kV range\n• Digital systems—70 to 80 kV range",
+                        trans: "• شبكة (كريد)\n• تعرض لـ 2 إلى 3 ثواني إذا استخدمت تقنية التنفس\n• تناظري—نطاق 65 إلى 75 kV\n• أنظمة رقمية—نطاق 70 إلى 80 kV"
+                    },
+                    {
+                        type: 'image',
+                        src: 'figure_rao_sternum_2.jpg'
+                    },
+                    {
+                        text: "Shielding Shield radiosensitive tissues outside region of interest.",
+                        trans: "التدريع: احمي الأنسجة الحساسة للإشعاع خارج منطقة الاهتمام."
+                    },
+                    {
+                        text: "Patient Position",
+                        trans: "وضعية المريض",
+                        isSubTitle: true
+                    },
+                    {
+                        text: "Erect (preferred) or semiprone position with slight rotation, right arm down by side, and left arm up.",
+                        trans: "واكف (مفضل) أو وضعية شبه منبطح ويا دوران خفيف، الذراع اليمنى نازلة للجانب، والذراع اليسرى مرفوعة لفوك."
+                    },
+                    {
+                        type: 'image',
+                        src: 'figure_rao_patient.jpg'
+                    },
+                    {
+                        text: "Part Position",
+                        trans: "وضعية الجزء",
+                        isSubTitle: true
+                    },
+                    {
+                        text: "• Position patient oblique, 15° to 20° toward the right side, RAO (see Note 1).",
+                        trans: "• وضع المريض مائل، 15 إلى 20 درجة باتجاه الجانب الأيمن، RAO (شوف ملاحظة 1)."
+                    },
+                    {
+                        text: "• Align long axis of sternum to CR and to midline of table/upright Bucky.",
+                        trans: "• حاذي المحور الطويل لعظم القص للشعاع المركزي (CR) ولخط الوسط للطاولة/البوكي الواكف."
+                    },
+                    {
+                        text: "• Place top of IR about 1.5 inches (4 cm) above the jugular notch.",
+                        trans: "• خلي أعلى IR تقريباً 1.5 إنش (4 سم) فوك الثلمة الوداجية."
+                    },
+                    {
+                        text: "CR",
+                        trans: "الشعاع المركزي (CR)",
+                        isSubTitle: true
+                    },
+                    {
+                        text: "• Central ray (CR) perpendicular to IR\n• CR directed to center of sternum (1 inch [2.5 cm] to left of midline and midway between the jugular notch and xiphoid process)",
+                        trans: "• الشعاع المركزي (CR) عمودي على IR\n• CR موجه لمركز عظم القص (1 إنش [2.5 سم] لليسار من خط الوسط وبالنص بين الثلمة الوداجية والناتئ الرهابي)"
+                    },
+                    {
+                        text: "Recommended Collimation Long, narrow collimation field to region of sternum",
+                        trans: "تحديد الشعاع الموصى بيه: حقل تحديد شعاع طويل وضيق لمنطقة عظم القص"
+                    },
+                    {
+                        text: "Respiration Orthostatic (breathing) technique can be performed if patient can cooperate. If breathing technique is not possible, suspend respiration on expiration. Breathing technique requires a minimum of a 2-second exposure time and a low mA to produce blurring of overlying structures.",
+                        trans: "التنفس: تقنية الوقوف (التنفس) ممكن تتسوى إذا المريض يكدر يتعاون. إذا تقنية التنفس مو ممكنة، اقطع التنفس على الزفير. تقنية التنفس تحتاج أقل شي وقت تعرض 2 ثانية وmA ناصي حتى تنتج تغويش للتراكيب المتراكبة الفوكاها."
+                    },
+                    {
+                        text: "NOTE 1—ROTATION: A large, deep-chested thorax requires less rotation than a thin-chested thorax to shift the sternum just to the left of the vertebral column superimposed over the homogeneous heart shadow.",
+                        trans: "ملاحظة 1—الدوران: الصدر الكبير والعميق يحتاج دوران أقل من الصدر النحيف حتى يزيح عظم القص بس لليسار من العمود الفقري متراكب فوك ظل القلب المتجانس."
+                    },
+                    {
+                        text: "The amount of required rotation also can be determined by placing one hand on the sternum and the other on the spinous processes and determining that these two points are not superimposed, as viewed from the position of the x-ray tube.",
+                        trans: "كمية الدوران المطلوبة همين تنعرف بوضع إيد وحدة على عظم القص والثانية على النواتئ الشوكية وتحديد أن هاي النقطتين ممتركبات، مثل ما ينشاف من وضعية أنبوب الأشعة السينية."
+                    },
+                    {
+                        text: "NOTE 2—ADAPTATION: This can be obtained in an LPO position if the patient’s condition does not permit an RAO position. (See Chapter 15 for trauma positions of the sternum.)",
+                        trans: "ملاحظة 2—التكييف: هذا ممكن ينجاب بوضعية LPO إذا حالة المريض ما تسمح بوضعية RAO. (شوف فصل 15 لوضعيات إصابة عظم القص.)"
+                    },
+                    {
+                        text: "If the patient cannot be rotated, an oblique image may be obtained by angling the CR 15° to 20° across the right side of the patient to project the sternum lateral to the vertebral column, onto the heart shadow (Fig. 10-19, inset).",
+                        trans: "إذا المريض ما يكدر يفتر، صورة مائلة ممكن تنجاب بتميل CR 15 إلى 20 درجة عبر الجانب الأيمن للمريض حتى يسقط عظم القص جانبي للعمود الفقري، على ظل القلب (شكل 10-19، مربع داخلي)."
+                    },
+                    {
+                        text: "A portable grid would be required and should be placed crosswise on the stretcher or tabletop to prevent grid cutoff.",
+                        trans: "شبكة متنقلة راح تنطلب ولازم تنحط بالعرض على السدية أو سطح الطاولة حتى يمنع قطع الشبكة."
+                    },
+                    {
+                        type: 'image',
+                        src: 'figure_rao_adaptation.jpg'
+                    },
+                    {
+                        text: "Evaluation Criteria",
+                        trans: "معايير التقييم",
+                        isSubTitle: true
+                    },
+                    {
+                        text: "Anatomy Demonstrated: • Sternum is visualized, superimposed on heart shadow.",
+                        trans: "التشريح الموضح: • عظم القص ينشاف، متراكب على ظل القلب."
+                    },
+                    {
+                        text: "Position: • Correct patient rotation is demonstrated by visualizing sternum alongside vertebral column with no superimposition by vertebrae. No distortion of sternum.\n• Collimation to area of interest",
+                        trans: "الوضعية: • دوران المريض المضبوط موضح برؤية عظم القص بجانب العمود الفقري وبدون تراكب من الفقرات. ماكو تشويه لعظم القص.\n• تحديد الشعاع لمنطقة الاهتمام"
+                    },
+                    {
+                        text: "Exposure: • Optimal contrast and density (brightness) demonstrate outline of sternum through overlying ribs, lung, and heart. • Bony margins appear sharp, but lung markings are blurred if breathing technique was used. • No motion (with suspended respiration)",
+                        trans: "التعرض: • تباين وكثافة (سطوع) مثالي يوضح حدود عظم القص خلال الأضلاع، الرئة، والقلب المتراكبة. • الحواف العظمية تظهر حادة، بس علامات الرئة تكون مغوشة إذا تقنية التنفس استخدمت. • ماكو حركة (ويا تنفس مقطوع)"
+                    }
+                ]
+            },
+            // Slide 2
+            {
+                content: [
+                    {
+                        text: "LATERAL POSITION—R OR L LATERAL: STERNUM",
+                        trans: "وضعية جانبية—جانبي أيمن أو أيسر: عظم القص",
+                        isTitle: true
+                    },
+                    {
+                        text: "Clinical Indications\n• Pathology of the sternum, including fractures and inflammatory processes\n• Depressed sternal fractures",
+                        trans: "دواعي الاستعمال السريرية\n• أمراض عظم القص، تتضمن الكسور والعمليات الالتهابية\n• كسور القص المنخسفة"
+                    },
+                    {
+                        type: 'image',
+                        src: 'figure_lat_sternum.jpg'
+                    },
+                    {
+                        text: "Technical Factors\n• Minimum SID is 40 inches (102 cm).\n• IR size—24 × 30 cm (10 × 12 inches), or 30 × 35 cm (11 × 14 inches), lengthwise\n• Grid\n• Analog—70 to 75 kV range\n• Digital systems—75 to 80 kV range",
+                        trans: "العوامل التقنية\n• أقل مسافة (SID) هي 40 إنش (102 سم).\n• حجم IR—24 × 30 سم أو 30 × 35 سم، بالطول\n• شبكة (كريد)\n• تناظري—نطاق 70 إلى 75 kV\n• أنظمة رقمية—نطاق 75 إلى 80 kV"
+                    },
+                    {
+                        type: 'image',
+                        src: 'figure_lat_sternum_tech.jpg'
+                    },
+                    {
+                        text: "Shielding Shield radiosensitive tissue outside region of interest.",
+                        trans: "التدريع: احمي النسيج الحساس للإشعاع خارج منطقة الاهتمام."
+                    },
+                    {
+                        text: "Patient Position\nErect (preferred) or lateral recumbent",
+                        trans: "وضعية المريض\nواكف (مفضل) أو مستلقي جانبي"
+                    },
+                    {
+                        text: "Part Position",
+                        trans: "وضعية الجزء",
+                        isSubTitle: true
+                    },
+                    {
+                        text: "Erect\n• Position patient standing or seated with shoulders and arms drawn back.",
+                        trans: "واكف\n• وضع المريض واكف أو كاعد ويا الأكتاف والأذرع مسحوبة للخلف."
+                    },
+                    {
+                        text: "Lateral Recumbent\n• Position patient lying on side with arms up above head and keeping shoulders back.",
+                        trans: "مستلقي جانبي\n• وضع المريض نايم عالجانب ويا الأذرع مرفوعة لفوك الرأس وإبقاء الأكتاف للخلف."
+                    },
+                    {
+                        text: "• Place top of IR 1.5 inches (4 cm) above the jugular notch.\n• Align long axis of sternum to CR and midline of grid or table/upright Bucky.\n• Ensure a true lateral, with no rotation.",
+                        trans: "• خلي أعلى IR تقريباً 1.5 إنش (4 سم) فوك الثلمة الوداجية.\n• حاذي المحور الطويل لعظم القص لـ CR وخط الوسط للشبكة أو الطاولة/البوكي الواكف.\n• تأكد من جانبي مضبوط، بدون دوران."
+                    },
+                    {
+                        text: "CR",
+                        trans: "الشعاع المركزي (CR)",
+                        isSubTitle: true
+                    },
+                    {
+                        text: "• CR is perpendicular to IR.\n• CR is directed to center of sternum (midway between the jugular notch and xiphoid process).",
+                        trans: "• CR عمودي على IR.\n• CR موجه لمركز عظم القص (بالنص بين الثلمة الوداجية والناتئ الرهابي)."
+                    },
+                    {
+                        text: "• SID of 60 to 72 inches (152 to 183 cm) is recommended to reduce magnification of sternum caused by increased object image receptor distance (OID).",
+                        trans: "• مسافة SID من 60 لـ 72 إنش (152 لـ 183 سم) موصى بيها حتى تقلل تكبير عظم القص المسبب بزيادة مسافة الجسم عن المستقبل (OID)."
+                    },
+                    {
+                        text: "(If unable to obtain this SID and if a minimum of 40 inches [102 cm] is used, a larger IR of 30 × 35 cm [11 × 14 inches] is recommended to compensate for the magnification.)\n• Center IR to CR.",
+                        trans: "(إذا ما تكدر تحصل هاي المسافة وإذا حد أدنى 40 إنش [102 سم] استخدم، مستقبل IR أكبر 30 × 35 سم موصى بيه حتى يعوض التكبير.)\n• سنتر IR للـ CR."
+                    },
+                    {
+                        type: 'image',
+                        src: 'figure_lat_sternum_pos1.jpg'
+                    },
+                    {
+                        type: 'image',
+                        src: 'figure_lat_sternum_pos2.jpg'
+                    },
+                    {
+                        text: "Recommended Collimation Long, narrow collimation field, to region of sternum",
+                        trans: "تحديد الشعاع الموصى بيه: حقل تحديد شعاع طويل وضيق، لمنطقة عظم القص"
+                    },
+                    {
+                        text: "Respiration Suspend respiration on inspiration.",
+                        trans: "التنفس: اقطع التنفس على الشهيق."
+                    },
+                    {
+                        text: "NOTE: Large, pendulous breasts of female patients may be drawn to the sides and held in position with a wide bandage if necessary.",
+                        trans: "ملاحظة: الأثداء المتدلية والكبيرة للمرضى الإناث ممكن تنسحب للجوانب وتلزم بوضعيتها بباندج عريض إذا ضروري."
+                    },
+                    {
+                        text: "ADAPTATION (Fig. 10-23): The lateral image can be obtained with the use of a horizontal x-ray beam with patient in the supine position if their condition warrants this modification.",
+                        trans: "تعديل (شكل 10-23): الصورة الجانبية ممكن تنجاب باستخدام شعاع أشعة سينية أفقي ويا المريض بوضعية الاستلقاء على الظهر إذا حالتهم تستوجب هذا التعديل."
+                    },
+                    {
+                        type: 'image',
+                        src: 'figure_lat_sternum_adapt.jpg'
+                    },
+                    {
+                        text: "Evaluation Criteria",
+                        trans: "معايير التقييم",
+                        isSubTitle: true
+                    },
+                    {
+                        text: "Anatomy Demonstrated: • Entire sternum with minimal overlap of soft tissues",
+                        trans: "التشريح الموضح: • عظم القص بالكامل ويا تداخل أقل شي للأنسجة الرخوة"
+                    },
+                    {
+                        text: "Position: Correct patient position with no rotation demonstrates the following:\n• No superimposition of humeri, shoulders, or soft tissue on sternum. • Entire sternum with no superimposition of the ribs.",
+                        trans: "الوضعية: وضعية المريض الصحيحة وبدون دوران توضح التالي:\n• ماكو تراكب لعظام العضد، الأكتاف، أو النسيج الرخو على عظم القص. • عظم القص بالكامل بدون تراكب الأضلاع."
+                    },
+                    {
+                        text: "• Lower aspect of sternum not obscured by breasts of female patient. • Collimation to area of interest",
+                        trans: "• الجانب السفلي لعظم القص ما محجوب بأثداء المريض الأنثى. • تحديد الشعاع لمنطقة الاهتمام"
+                    },
+                    {
+                        text: "Exposure: • Optimal contrast and density (brightness) to visualize the entire sternum. • No motion, indicated by sharp bony margins",
+                        trans: "التعرض: • تباين وكثافة (سطوع) مثالي حتى ينشاف عظم القص بالكامل. • ماكو حركة، مؤشر بحواف عظمية حادة"
+                    }
+                ]
+            },
+            // Slide 3
+            {
+                content: [
+                    {
+                        text: "PA PROJECTION: STERNOCLAVICULAR JOINTS",
+                        trans: "وضعية خلفي أمامي (PA): المفاصل القصية الترقوية",
+                        isTitle: true
+                    },
+                    {
+                        text: "Clinical Indications\n• Joint subluxation or other pathology of the sternoclavicular joints",
+                        trans: "دواعي الاستعمال السريرية\n• خلع جزئي للمفصل أو أمراض ثانية للمفاصل القصية الترقوية"
+                    },
+                    {
+                        type: 'image',
+                        src: 'figure_pa_sc_joints.jpg'
+                    },
+                    {
+                        text: "Technical Factors\n• Minimum SID is 40 inches (102 cm).\n• IR size—18 × 24 cm (8 × 10 inches), crosswise\n• Grid\n• Analog—65 to 70 kV range\n• Digital systems—70 to 75 kV range",
+                        trans: "العوامل التقنية\n• أقل مسافة (SID) هي 40 إنش (102 سم).\n• حجم IR—18 × 24 سم، بالعرض\n• شبكة (كريد)\n• تناظري—نطاق 65 إلى 70 kV\n• أنظمة رقمية—نطاق 70 إلى 75 kV"
+                    },
+                    {
+                        type: 'image',
+                        src: 'figure_pa_sc_joints_tech.jpg'
+                    },
+                    {
+                        text: "Shielding Shield radiosensitive tissues outside region of interest.",
+                        trans: "التدريع: احمي الأنسجة الحساسة للإشعاع خارج منطقة الاهتمام."
+                    },
+                    {
+                        text: "Patient Position\nPatient prone, pillow for head turned to one side, arms up beside head or down by side (may also be taken PA erect)",
+                        trans: "وضعية المريض\nالمريض منبطح (على بطنه)، مخدة للرأس مدار لجانب واحد، الأذرع مرفوعة بصف الرأس أو نازلة عالجانب (ممكن تنأخذ PA واكف همين)"
+                    },
+                    {
+                        text: "Part Position\n• Align midsagittal plane to CR and to midline of grid or table/upright Bucky.\n• Allow no rotation of shoulders.",
+                        trans: "وضعية الجزء\n• حاذي المستوى السهمي الوسطي للـ CR ولخط الوسط للشبكة أو الطاولة/البوكي الواكف.\n• لا تسمح بدوران الأكتاف."
+                    },
+                    {
+                        text: "• Center IR to CR (3 inches [7 cm] distal to vertebra prominens at level of T2-T3).",
+                        trans: "• سنتر IR للـ CR (3 إنش [7 سم] بعيد عن الفقرة البارزة بمستوى T2-T3)."
+                    },
+                    {
+                        text: "CR\n• CR perpendicular, centered to level of T2-T3, or 3 inches (7 cm) distal to vertebra prominens (spinous process of C7)",
+                        trans: "الشعاع المركزي (CR)\n• CR عمودي، ممركز لمستوى T2-T3، أو 3 إنش (7 سم) بعيد عن الفقرة البارزة (الناتئ الشوكي لـ C7)"
+                    },
+                    {
+                        type: 'image',
+                        src: 'figure_pa_sc_joints_pos.jpg'
+                    },
+                    {
+                        text: "Recommended Collimation Collimate to region of sternoclavicular joints\nRespiration Suspend on expiration for a more uniform density.",
+                        trans: "تحديد الشعاع الموصى بيه: حدد الشعاع لمنطقة المفاصل القصية الترقوية\nالتنفس: اقطع عالزفير لكثافة منتظمة أكثر."
+                    },
+                    {
+                        type: 'image',
+                        src: 'figure_pa_sc_joints_eval.jpg'
+                    },
+                    {
+                        text: "Evaluation Criteria L",
+                        trans: "معايير التقييم",
+                        isSubTitle: true
+                    },
+                    {
+                        text: "Anatomy Demonstrated: • Lateral aspect of manubrium and medial portion of the clavicles visualized lateral to vertebral column through superimposing ribs and lungs",
+                        trans: "التشريح الموضح: • الجانب الخارجي لقبضة القص والجزء الداخلي للترقوة ينشاف جانبي للعمود الفقري خلال الأضلاع والرئتين المتراكبة"
+                    },
+                    {
+                        text: "Position: • No rotation of patient, as demonstrated by equal distance of sternoclavicular joints from vertebral column on both sides • Collimation to area of interest",
+                        trans: "الوضعية: • ماكو دوران للمريض، مثل ما موضح بمسافة متساوية للمفاصل القصية الترقوية من العمود الفقري على الجانبين • تحديد الشعاع لمنطقة الاهتمام"
+                    },
+                    {
+                        text: "Exposure: • Optimal contrast and density (brightness) to visualize the manubrium and medial portion of the clavicles through superimposing ribs and lungs. • No motion, as indicated by sharp bony margins",
+                        trans: "التعرض: • تباين وكثافة (سطوع) مثالي حتى ينشاف قبضة القص والجزء الداخلي للترقوة خلال الأضلاع والرئتين المتراكبة. • ماكو حركة، مثل ما مؤشر بحواف عظمية حادة"
+                    }
+                ]
+            },
+            // Slide 4
+            {
+                content: [
+                    {
+                        text: "ANTERIOR OBLIQUE POSITIONS—RAO AND LAO: STERNOCLAVICULAR JOINTS",
+                        trans: "وضعيات المائل الأمامي—RAO و LAO: المفاصل القصية الترقوية",
+                        isTitle: true
+                    },
+                    {
+                        text: "IMAGES OF THE RIGHT AND LEFT JOINTS ARE OBTAINED",
+                        trans: "صور للمفاصل اليمنى واليسرى تنجاب"
+                    },
+                    {
+                        text: "Clinical Indications\n• Joint separation, subluxation, or other pathology of the sternoclavicular joints.",
+                        trans: "دواعي الاستعمال السريرية\n• انفصال المفصل، خلع جزئي، أو أمراض ثانية للمفاصل القصية الترقوية."
+                    },
+                    {
+                        text: "Best visualizes the sternoclavicular joint on downside, which also is demonstrated closest to the spine on the radiograph (see Note 1) (see Note 2 for less obliquity to visualize upside joint).",
+                        trans: "يوضح بشكل أفضل المفصل القصي الترقوي بالجانب السفلي (الناصي)، واللي همين يكون موضح أقرب للعمود الفقري بالصورة الشعاعية (شوف ملاحظة 1) (شوف ملاحظة 2 لميلان أقل حتى يوضح المفصل العلوي)."
+                    },
+                    {
+                        type: 'image',
+                        src: 'figure_oblique_sc_joints.jpg'
+                    },
+                    {
+                        text: "Technical Factors\n• Minimum SID is 40 inches (102 cm).\n• IR size—18 × 24 cm (8 × 10 inches), crosswise\n• Grid\n• Analog—65 to 70 kV range\n• Digital systems—70 to 75 kV range",
+                        trans: "العوامل التقنية\n• أقل مسافة (SID) هي 40 إنش (102 سم).\n• حجم IR—18 × 24 سم، بالعرض\n• شبكة (كريد)\n• تناظري—نطاق 65 إلى 70 kV\n• أنظمة رقمية—نطاق 70 إلى 75 kV"
+                    },
+                    {
+                        type: 'image',
+                        src: 'figure_oblique_sc_joints_tech.jpg'
+                    },
+                    {
+                        text: "Shielding Shield radiosensitive tissues outside region of interest",
+                        trans: "التدريع: احمي الأنسجة الحساسة للإشعاع خارج منطقة الاهتمام"
+                    },
+                    {
+                        text: "Patient Position\nProne, with slight rotation (10° to 15°) of thorax with upside arm in front of patient and opposite arm behind the patient",
+                        trans: "وضعية المريض\nمنبطح، ويا فرة خفيفة (10 لـ 15 درجة) للصدر ويا الذراع العلوية كبال المريض والذراع المقابلة ورا المريض"
+                    },
+                    {
+                        text: "Part Position\n• With patient rotated 10° to 15°, align and center spinous process 1 to 2 inches (3 to 5 cm) lateral (toward upside) to CR and midline of grid or table/upright Bucky.",
+                        trans: "وضعية الجزء\n• ويا المريض مفتر 10 لـ 15 درجة، حاذي وسنتر الناتئ الشوكي 1 لـ 2 إنش (3 لـ 5 سم) جانبي (باتجاه الجانب العلوي) للـ CR وخط الوسط للشبكة أو الطاولة/البوكي الواكف."
+                    },
+                    {
+                        text: "• Center IR to CR.\n• Collimation to area of interest",
+                        trans: "• سنتر IR للـ CR.\n• تحديد الشعاع لمنطقة الاهتمام"
+                    },
+                    {
+                        type: 'image',
+                        src: 'figure_oblique_sc_joints_pos.jpg'
+                    },
+                    {
+                        text: "CR\n• CR perpendicular to level of T2 to T3, or 3 inches (7.5 cm) distal to vertebra prominens, and 1 to 2 inches (2.5 to 5 cm) lateral (toward upside) to midsagittal plane",
+                        trans: "الشعاع المركزي (CR)\n• CR عمودي لمستوى T2 إلى T3، أو 3 إنش (7.5 سم) بعيد عن الفقرة البارزة، و 1 لـ 2 إنش (2.5 لـ 5 سم) جانبي (باتجاه الجانب العلوي) للمستوى السهمي الوسطي"
+                    },
+                    {
+                        text: "Recommended Collimation Collimate to region of sternoclavicular joints.\nRespiration Suspend on expiration for a more uniform density (brightness).",
+                        trans: "تحديد الشعاع الموصى بيه: حدد الشعاع لمنطقة المفاصل القصية الترقوية.\nالتنفس: اقطع عالزفير لكثافة (سطوع) منتظمة أكثر."
+                    },
+                    {
+                        text: "ADAPTATION: (1) If the patient’s condition requires this, oblique images may be obtained by using posterior oblique with 10° to 15° rotation. (2) Oblique images also may be obtained by angling the CR 15° across the patient to project the sternoclavicular (SC) joint lateral to the vertebrae. A portable grid would be required and should be placed crosswise on the stretcher or tabletop to prevent grid cutoff.",
+                        trans: "تكييف (تعديل): (1) إذا حالة المريض تتطلب هذا، صور مائلة ممكن تنجاب باستخدام مائل خلفي بفرة 10 لـ 15 درجة. (2) صور مائلة همين ممكن تنجاب بتميل CR بـ 15 درجة عبر المريض حتى نسقط المفصل القصي الترقوي (SC) جانبي للفقرات. شبكة متنقلة راح تنطلب ولازم تنحط بالعرض على السدية أو سطح الطاولة حتى نمنع قطع الشبكة."
+                    },
+                    {
+                        text: "NOTE 1: A 10° to 15° rotation in an anterior oblique position will rotate the SC joint across the spine to the opposite side; thus, an RAO will best demonstrate the right or downside SC joint. The LAO position will best demonstrate the left SC joint.",
+                        trans: "ملاحظة 1: دوران 10 لـ 15 درجة بوضعية المائل الأمامي راح يفر مفصل SC عبر العمود الفقري للجانب المعاكس؛ لذلك، RAO راح يوضح بشكل أفضل مفصل SC الأيمن أو السفلي. وضعية LAO راح توضح بشكل أفضل مفصل SC الأيسر."
+                    },
+                    {
+                        text: "NOTE 2: With less obliquity (5° to 10°), the opposite SC joint (the upside joint) would be visualized next to the vertebral column.",
+                        trans: "ملاحظة 2: بميلان أقل (5 لـ 10 درجات)، مفصل SC المعاكس (المفصل العلوي) راح ينشاف بصف العمود الفقري."
+                    },
+                    {
+                        type: 'image',
+                        src: 'figure_oblique_sc_joints_eval.jpg'
+                    },
+                    {
+                        text: "Evaluation Criteria",
+                        trans: "معايير التقييم",
+                        isSubTitle: true
+                    },
+                    {
+                        text: "Anatomy Demonstrated: • The manubrium, medial portion of clavicles, and sternoclavicular joint are best demonstrated on the downside. • The SC joint on the upside will be foreshortened.",
+                        trans: "التشريح الموضح: • قبضة القص، الجزء الداخلي للترقوة، والمفصل القصي الترقوي توضح بشكل أفضل بالجانب السفلي. • مفصل SC بالجانب العلوي راح يكون مقصر."
+                    },
+                    {
+                        text: "Position: • Correct patient rotation demonstrates the downside sternoclavicular joint visualized with no superimposition of the vertebral column or manubrium.",
+                        trans: "الوضعية: • الدوران الصحيح للمريض يوضح المفصل القصي الترقوي السفلي مرئي وبدون تراكب للعمود الفقري أو قبضة القص."
+                    },
+                    {
+                        text: "Exposure: • Optimal contrast and density (brightness) to visualize the sternoclavicular joints through overlying ribs and lungs. • No motion, as indicated by sharp bony margins",
+                        trans: "التعرض: • تباين وكثافة (سطوع) مثالي حتى تنشاف المفاصل القصية الترقوية خلال الأضلاع والرئتين المتراكبة. • ماكو حركة، مثل ما مؤشر بحواف عظمية حادة"
+                    }
+                ]
+            },
+            // Slide 5
+            {
+                content: [
+                    {
+                        text: "AP PROJECTION: POSTERIOR RIBS ABOVE OR BELOW DIAPHRAGM",
+                        trans: "وضعية أمامي خلفي (AP): الأضلاع الخلفية فوك أو جوة الحجاب الحاجز",
+                        isTitle: true
+                    },
+                    {
+                        text: "Clinical Indications\n• Pathology of the ribs, including fracture and neoplastic processes",
+                        trans: "دواعي الاستعمال السريرية\n• أمراض الأضلاع، تتضمن الكسور والعمليات الورمية"
+                    },
+                    {
+                        type: 'image',
+                        src: 'figure_ap_ribs.jpg'
+                    },
+                    {
+                        text: "Technical Factors\n• Minimum SID of 40 inches (102 cm). When performing a bilateral rib examination, a 72-inch (183-cm) SID can be used to minimize magnification of the anatomy.",
+                        trans: "العوامل التقنية\n• أقل مسافة (SID) هي 40 إنش (102 سم). من تسوي فحص أضلاع ثنائي الجانب، مسافة 72 إنش (183 سم) ممكن تستخدم حتى تقلل تكبير التشريح."
+                    },
+                    {
+                        text: "• IR size—35 × 43 cm (14 × 17 inches), crosswise or 30 x 35 cm (11 x 14 inches), lengthwise (see Note)\n• Grid",
+                        trans: "• حجم IR—35 × 43 سم بالعرض أو 30 × 35 سم بالطول (شوف ملاحظة)\n• شبكة (كريد)"
+                    },
+                    {
+                        text: "• Above diaphragm:\n• Analog—65 to 75 kV range\n• Digital systems—75 to 85 kV range\n• Below diaphragm:\n• Analog—70 to 80 kV range\n• Digital systems—80 to 90 kV range",
+                        trans: "• فوك الحجاب الحاجز:\n• تناظري—نطاق 65 إلى 75 kV\n• أنظمة رقمية—نطاق 75 إلى 85 kV\n• جوة الحجاب الحاجز:\n• تناظري—نطاق 70 إلى 80 kV\n• أنظمة رقمية—نطاق 80 إلى 90 kV"
+                    },
+                    {
+                        type: 'image',
+                        src: 'figure_ap_ribs_tech.jpg'
+                    },
+                    {
+                        text: "Shielding Shield radiosensitive tissues outside region of interest.",
+                        trans: "التدريع: احمي الأنسجة الحساسة للإشعاع خارج منطقة الاهتمام."
+                    },
+                    {
+                        text: "Patient Position\nErect position is preferred for above diaphragm if patient’s condition allows and supine for below diaphragm",
+                        trans: "وضعية المريض\nالوضعية الواكفة مفضلة للـ فوك الحجاب الحاجز إذا حالة المريض تسمح ومستلقي على ظهره للـ جوة الحجاب الحاجز"
+                    },
+                    {
+                        text: "Part Position\n• Align midsagittal plane to CR and to midline of grid or table/upright Bucky.",
+                        trans: "وضعية الجزء\n• حاذي المستوى السهمي الوسطي للـ CR ولخط الوسط للشبكة أو الطاولة/البوكي الواكف."
+                    },
+                    {
+                        text: "• Rotate shoulders anteriorly to remove scapulae from lung fields.\n• Raise chin to prevent it from superimposing upper ribs; look straight ahead.\n• Allow no rotation of thorax or pelvis.",
+                        trans: "• دور (فر) الأكتاف للأمام حتى تزيل ألواح الكتف من حقول الرئة.\n• ارفع الذقن حتى تمنعه يتراكب على الأضلاع العلوية؛ باوع عدل للأمام.\n• لا تسمح بدوران للصدر أو الحوض."
+                    },
+                    {
+                        text: "CR",
+                        trans: "الشعاع المركزي (CR)",
+                        isSubTitle: true
+                    },
+                    {
+                        text: "Above diaphragm\n• CR perpendicular to IR, centered to 3 or 4 inches (8 to 10 cm) below jugular notch (level of T7)\n• IR centered to level of CR (top of IR should be about 1.5 inches [4 cm] above shoulders)",
+                        trans: "فوك الحجاب الحاجز\n• CR عمودي على IR، ممركز لـ 3 أو 4 إنش (8 لـ 10 سم) جوة الثلمة الوداجية (مستوى T7)\n• IR ممركز لمستوى CR (أعلى IR لازم يكون حوالي 1.5 إنش [4 سم] فوك الأكتاف)"
+                    },
+                    {
+                        text: "Below diaphragm\n• CR perpendicular, centered to level of xiphoid process\n• IR centered to CR (lower margin of IR at iliac crest)",
+                        trans: "جوة الحجاب الحاجز\n• CR عمودي، ممركز لمستوى الناتئ الرهابي\n• IR ممركز لـ CR (الحافة السفلية لـ IR يم العرف الحرقفي)"
+                    },
+                    {
+                        type: 'image',
+                        src: 'figure_ap_ribs_pos.jpg'
+                    },
+                    {
+                        text: "Recommended Collimation Collimate to region of interest.\nRespiration Suspend respiration on inspiration for ribs above the diaphragm and on expiration for ribs below the diaphragm.",
+                        trans: "تحديد الشعاع الموصى بيه: حدد الشعاع لمنطقة الاهتمام.\nالتنفس: اقطع التنفس على الشهيق للأضلاع فوك الحجاب الحاجز وعلى الزفير للأضلاع جوة الحجاب الحاجز."
+                    },
+                    {
+                        text: "NOTE: When performing a bilateral rib examination, place IR crosswise for large patients for both above- and below-diaphragm ribs to ensure that lateral rib margins are not cut off. A 72-inch (183-cm) SID also can be used to minimize magnification of the anatomy. Unilateral study of ribs or narrow chest dimensions allow use of smaller IR lengthwise.",
+                        trans: "ملاحظة: من تسوي فحص أضلاع ثنائي الجانب، خلي IR بالعرض للمرضى الكبار للأضلاع فوك وجوة الحجاب الحاجز لضمان أن حواف الأضلاع الجانبية ممقطوعة. مسافة SID 72 إنش همين ممكن تستخدم حتى تقلل تكبير التشريح. دراسة أحادية الجانب للأضلاع أو أبعاد صدر ضيقة تسمح باستخدام IR أصغر بالطول."
+                    },
+                    {
+                        type: 'image',
+                        src: 'figure_ap_ribs_eval.jpg'
+                    },
+                    {
+                        text: "Evaluation Criteria",
+                        trans: "معايير التقييم",
+                        isSubTitle: true
+                    },
+                    {
+                        text: "Anatomy Demonstrated: • Above diaphragm: Ribs 1 through 10 should be visualized. • Below diaphragm: Ribs 9 through 12 should be visualized.",
+                        trans: "التشريح الموضح: • فوك الحجاب الحاجز: الأضلاع 1 لحد 10 لازم تنشاف. • جوة الحجاب الحاجز: الأضلاع 9 لحد 12 لازم تنشاف."
+                    },
+                    {
+                        text: "Position: • Rotation of the thorax should not be evident. • Collimation to area of interest",
+                        trans: "الوضعية: • دوران الصدر ما لازم يكون واضح. • تحديد الشعاع لمنطقة الاهتمام"
+                    },
+                    {
+                        text: "Exposure: • Optimal contrast and density (brightness) to visualize ribs through the lungs and heart shadow or through the dense abdominal organs if below the diaphragm. • No motion, as demonstrated by sharp bony markings",
+                        trans: "التعرض: • تباين وكثافة مثالية حتى تنشاف الأضلاع خلال الرئتين وظل القلب أو خلال أعضاء البطن الكثيفة إذا جوة الحجاب الحاجز. • ماكو حركة، مثل ما موضح بعلامات عظمية حادة"
+                    }
+                ]
+            },
+            // Slide 6
+            {
+                content: [
+                    {
+                        text: "PA PROJECTION: ANTERIOR RIBS ABOVE DIAPHRAGM",
+                        trans: "وضعية خلفي أمامي (PA): الأضلاع الأمامية فوك الحجاب الحاجز",
+                        isTitle: true
+                    },
+                    {
+                        text: "Clinical Indications\n• Pathology of the ribs includes fracture or neoplastic processes.\nInjuries to ribs below the diaphragm are generally to posterior ribs; therefore, AP projections are indicated.",
+                        trans: "دواعي الاستعمال السريرية\n• أمراض الأضلاع تتضمن كسر أو عمليات ورمية.\nإصابات الأضلاع جوة الحجاب الحاجز عموماً تكون للأضلاع الخلفية؛ لذلك، وضعيات AP تكون مطلوبة."
+                    },
+                    {
+                        type: 'image',
+                        src: 'figure_pa_ribs.jpg'
+                    },
+                    {
+                        text: "Technical Factors\n• Minimum SID of 40 inches (102 cm). When performing a bilateral rib examination, 72-inch (183-cm) SID can be used to minimize magnification of the anatomy.",
+                        trans: "العوامل التقنية\n• أقل مسافة (SID) هي 40 إنش. من تسوي فحص أضلاع ثنائي، مسافة 72 إنش ممكن تستخدم حتى تقلل تكبير التشريح."
+                    },
+                    {
+                        text: "• IR size—35 × 43 cm (14 × 17 inches), crosswise or 30 × 35 cm (11 × 14 inches), lengthwise (see Note)\n• Grid\n• Analog—65 to 70 kV range\n• Digital systems—70 to 80 kV range",
+                        trans: "• حجم IR—35 × 43 سم، بالعرض أو 30 × 35 سم، بالطول (شوف ملاحظة)\n• شبكة (كريد)\n• تناظري—نطاق 65 إلى 70 kV\n• أنظمة رقمية—نطاق 70 إلى 80 kV"
+                    },
+                    {
+                        type: 'image',
+                        src: 'figure_pa_ribs_tech.jpg'
+                    },
+                    {
+                        text: "Shielding Shield radiosensitive tissues outside region of interest.",
+                        trans: "التدريع: احمي الأنسجة الحساسة للإشعاع خارج منطقة الاهتمام."
+                    },
+                    {
+                        text: "Patient Position\nErect preferred or prone if necessary, with arms down to the side.",
+                        trans: "وضعية المريض\nواكف مفضل أو منبطح إذا ضروري، ويا الأذرع نازلة للجانب."
+                    },
+                    {
+                        text: "Part Position\n• Align midsagittal plane to CR and to midline of grid or table/upright Bucky.\n• Rotate shoulders anteriorly to remove scapulae from lung fields.\n• Allow no rotation of thorax or pelvis.",
+                        trans: "وضعية الجزء\n• حاذي المستوى السهمي الوسطي للـ CR ولخط الوسط للشبكة أو الطاولة/البوكي الواكف.\n• دور الأكتاف للأمام حتى تزيل ألواح الكتف من حقول الرئة.\n• لا تسمح بدوران للصدر أو الحوض."
+                    },
+                    {
+                        text: "CR\n• CR perpendicular to IR, centered to T7 (7 to 8 inches [18 to 20 cm] below vertebra prominens as for PA chest)\n• IR centered to level of CR (top of IR 1.5 inches [4 cm] above shoulders)",
+                        trans: "الشعاع المركزي (CR)\n• CR عمودي على IR، ممركز لـ T7 (7 لـ 8 إنش جوة الفقرة البارزة مثل صدر PA)\n• IR ممركز لمستوى CR (أعلى IR 1.5 إنش فوك الأكتاف)"
+                    },
+                    {
+                        type: 'image',
+                        src: 'figure_pa_ribs_pos.jpg'
+                    },
+                    {
+                        text: "Recommended Collimation Collimate to region of interest.\nRespiration Suspend respiration on inspiration.",
+                        trans: "تحديد الشعاع الموصى بيه: حدد الشعاع لمنطقة الاهتمام.\nالتنفس: اقطع التنفس على الشهيق."
+                    },
+                    {
+                        text: "PA erect and lateral chest study A common rib routine series includes an erect PA and lateral chest projections with lung exposure techniques to rule out respiratory trauma or dysfunctions such as pneumothorax (white arrows) or hemothorax (black arrows), which may accompany rib injuries (Fig. 10-37).",
+                        trans: "دراسة صدر PA واكف وجانبي: سلسلة روتين الأضلاع الشائعة تتضمن وضعيات صدر PA واكف وجانبي بتقنيات تعرض الرئة حتى نستبعد رضوض تنفسية أو اختلالات وظيفية مثل استرواح الصدر (هواء بالصدر) (أسهم بيضاء) أو تدمي الصدر (دم بالصدر) (أسهم سوداء)، واللي ممكن تصاحب إصابات الأضلاع (شكل 10-37)."
+                    },
+                    {
+                        text: "NOTE: Unilateral study of ribs or narrow chest dimensions allow use of smaller IR lengthwise.",
+                        trans: "ملاحظة: دراسة أحادية الجانب للأضلاع أو أبعاد صدر ضيقة تسمح باستخدام IR أصغر بالطول."
+                    },
+                    {
+                        type: 'image',
+                        src: 'figure_pa_ribs_eval.jpg'
+                    },
+                    {
+                        text: "Evaluation Criteria",
+                        trans: "معايير التقييم",
+                        isSubTitle: true
+                    },
+                    {
+                        text: "Anatomy Demonstrated: • Ribs 1 through 10 visualized above the diaphragm.",
+                        trans: "التشريح الموضح: • الأضلاع 1 لحد 10 تنشاف فوك الحجاب الحاجز."
+                    },
+                    {
+                        text: "Position: • No rotation of the thorax. • Collimation to area of interest",
+                        trans: "الوضعية: • ماكو دوران للصدر. • تحديد الشعاع لمنطقة الاهتمام"
+                    },
+                    {
+                        text: "Exposure: • Optimal contrast and density (brightness) to visualize ribs through the lungs and heart. • No motion, as demonstrated by sharp bony markings",
+                        trans: "التعرض: • تباين وكثافة مثالية حتى تنشاف الأضلاع خلال الرئتين والقلب. • ماكو حركة، مثل ما موضح بعلامات عظمية حادة"
+                    }
+                ]
+            },
+            // Slide 7
+            {
+                content: [
+                    {
+                        text: "UNILATERAL RIB STUDY: AP-PA POSITION",
+                        trans: "دراسة أضلاع أحادية الجانب: وضعية AP-PA",
+                        isTitle: true
+                    },
+                    {
+                        text: "NOTE: This projection is taken to demonstrate specific trauma to one side of the thoracic cavity.",
+                        trans: "ملاحظة: هاي الوضعية تنأخذ حتى توضح إصابة محددة لجانب واحد من التجويف الصدري."
+                    },
+                    {
+                        type: 'image',
+                        src: 'figure_uni_ribs.jpg'
+                    },
+                    {
+                        text: "Ribs",
+                        trans: "الأضلاع",
+                        isSubTitle: true
+                    },
+                    {
+                        text: "Technical Factors\n• Minimum SID is 40 inches (102 cm).\n• IR size—35 × 43 cm (14 × 17 inches) or 30 × 35 cm (11 × 14 inches) lengthwise\n• Grid",
+                        trans: "العوامل التقنية\n• أقل مسافة (SID) هي 40 إنش.\n• حجم IR—35 × 43 سم أو 30 × 35 سم بالطول\n• شبكة (كريد)"
+                    },
+                    {
+                        text: "• Above diaphragm:\n• Analog—65 to 75 kV range\n• Digital systems—75 to 85 kV range\n• Below diaphragm:\n• Analog—70 to 80 kV range\n• Digital systems—80 to 90 kV range",
+                        trans: "• فوك الحجاب الحاجز:\n• تناظري—نطاق 65 إلى 75 kV\n• أنظمة رقمية—نطاق 75 إلى 85 kV\n• جوة الحجاب الحاجز:\n• تناظري—نطاق 70 إلى 80 kV\n• أنظمة رقمية—نطاق 80 إلى 90 kV"
+                    },
+                    {
+                        type: 'image',
+                        src: 'figure_uni_ribs_tech.jpg'
+                    },
+                    {
+                        text: "Shielding Shield radiosensitive tissues outside region of interest.",
+                        trans: "التدريع: احمي الأنسجة الحساسة للإشعاع خارج منطقة الاهتمام."
+                    },
+                    {
+                        text: "Patient Position\nErect position is preferred for above diaphragm (Fig. 10-38) if patient’s condition allows or supine for below diaphragm.",
+                        trans: "وضعية المريض\nالوضعية الواكفة مفضلة لـ فوك الحجاب الحاجز (شكل 10-38) إذا حالة المريض تسمح أو مستلقي على ظهره للـ جوة الحجاب الحاجز."
+                    },
+                    {
+                        text: "Part Position\n• Align left or right side of thorax to CR and to midline of grid or table/upright Bucky.",
+                        trans: "وضعية الجزء\n• حاذي الجانب الأيسر أو الأيمن للصدر للـ CR ولخط الوسط للشبكة أو الطاولة/البوكي الواكف."
+                    },
+                    {
+                        text: "• Raise chin to prevent it from superimposing upper ribs; look straight ahead.\n• Allow no rotation of thorax or pelvis.",
+                        trans: "• ارفع الذقن حتى تمنعه يتراكب على الأضلاع العلوية؛ باوع عدل للأمام.\n• لا تسمح بدوران للصدر أو الحوض."
+                    },
+                    {
+                        text: "CR",
+                        trans: "الشعاع المركزي (CR)",
+                        isSubTitle: true
+                    },
+                    {
+                        text: "Above diaphragm\n• CR perpendicular to IR, centered midway between midsagittal plane and outer margin of thorax\n• IR centered to level of CR (top of IR should be about 1.5 inches [4 cm] above shoulders)",
+                        trans: "فوك الحجاب الحاجز\n• CR عمودي على IR، ممركز بالنص بين المستوى السهمي الوسطي والحافة الخارجية للصدر\n• IR ممركز لمستوى CR (أعلى IR لازم يكون حوالي 1.5 إنش فوك الأكتاف)"
+                    },
+                    {
+                        text: "Below diaphragm\n• Align left or right side of thorax to CR and to midline of grid or table/upright Bucky.\n• IR centered to CR (bottom of IR at iliac crest)",
+                        trans: "جوة الحجاب الحاجز\n• حاذي الجانب الأيسر أو الأيمن للصدر للـ CR ولخط الوسط للشبكة أو الطاولة/البوكي الواكف.\n• IR ممركز لـ CR (أسفل/كعب IR يم العرف الحرقفي)"
+                    },
+                    {
+                        type: 'image',
+                        src: 'figure_uni_ribs_pos.jpg'
+                    },
+                    {
+                        text: "Recommended Collimation Collimate to region of interest.\nRespiration Suspend respiration on inspiration for ribs above the diaphragm and on expiration for ribs below the diaphragm.",
+                        trans: "تحديد الشعاع الموصى بيه: حدد الشعاع لمنطقة الاهتمام.\nالتنفس: اقطع التنفس على الشهيق للأضلاع فوك الحجاب الحاجز وعلى الزفير للأضلاع جوة الحجاب الحاجز."
+                    },
+                    {
+                        type: 'image',
+                        src: 'figure_uni_ribs_eval.jpg'
+                    },
+                    {
+                        text: "Evaluation Criteria",
+                        trans: "معايير التقييم",
+                        isSubTitle: true
+                    },
+                    {
+                        text: "Anatomy Demonstrated: • Above diaphragm: Ribs 1 through 10 should be visualized. • Below diaphragm: Ribs 9 through 12 should be visualized.",
+                        trans: "التشريح الموضح: • فوك الحجاب الحاجز: الأضلاع 1 لحد 10 لازم تنشاف. • جوة الحجاب الحاجز: الأضلاع 9 لحد 12 لازم تنشاف."
+                    },
+                    {
+                        text: "Position: • Rotation of the thorax should not be evident. • Collimation to area of interest",
+                        trans: "الوضعية: • الدوران للصدر ما لازم يكون واضح. • تحديد الشعاع لمنطقة الاهتمام"
+                    },
+                    {
+                        text: "Exposure: • Optimal contrast and density (brightness) to visualize ribs through the lungs and heart shadow or through the dense abdominal organs if below the diaphragm. • No motion, as demonstrated by sharp bony markings",
+                        trans: "التعرض: • تباين وكثافة مثالية حتى تنشاف الأضلاع خلال الرئتين وظل القلب أو خلال أعضاء البطن الكثيفة إذا جوة الحجاب الحاجز. • ماكو حركة، مثل ما موضح بعلامات عظمية حادة"
+                    }
+                ]
+            },
+            // Slide 8
+            {
+                content: [
+                    {
+                        text: "POSTERIOR OR ANTERIOR OBLIQUE POSITIONS: AXILLARY RIBS ABOVE OR BELOW DIAPHRAGM",
+                        trans: "وضعيات المائل الخلفي أو الأمامي: الأضلاع الإبطية فوك أو جوة الحجاب الحاجز",
+                        isTitle: true
+                    },
+                    {
+                        text: "Clinical Indications\n• Pathology of the ribs, including fracture and neoplastic processes.",
+                        trans: "دواعي الاستعمال السريرية\n• أمراض الأضلاع، تتضمن الكسور والعمليات الورمية."
+                    },
+                    {
+                        text: "Oblique positions will demonstrate the axillary portion of the ribs that is not well seen on the AP-PA projections.",
+                        trans: "الوضعيات المائلة راح توضح الجزء الإبطي من الأضلاع اللي ما ينشاف زين بوضعيات AP-PA."
+                    },
+                    {
+                        text: "Posterior-lateral injury Posterior oblique positions, affected side toward IR\nAnterior-lateral injury Anterior oblique positions, affected side away from IR (see Note)",
+                        trans: "إصابة خلفية-جانبية: وضعيات مائل خلفي، الجانب المصاب باتجاه IR\nإصابة أمامية-جانبية: وضعيات مائل أمامي، الجانب المصاب بعيد عن IR (شوف ملاحظة)"
+                    },
+                    {
+                        type: 'image',
+                        src: 'figure_oblique_ribs.jpg'
+                    },
+                    {
+                        text: "Technical Factors\n• Minimum SID is 40 inches (102 cm). When performing a bilateral rib examination, 72-inch (183-cm) SID can be used to minimize magnification of the anatomy.",
+                        trans: "العوامل التقنية\n• أقل مسافة (SID) هي 40 إنش. من تسوي فحص أضلاع ثنائي، مسافة 72 إنش ممكن تستخدم حتى تقلل تكبير التشريح."
+                    },
+                    {
+                        text: "• IR size—35 × 43 cm (14 × 17 inches) or 30 × 35 cm (11 × 14 inches), lengthwise\n• Grid",
+                        trans: "• حجم IR—35 × 43 سم أو 30 × 35 سم، بالطول\n• شبكة (كريد)"
+                    },
+                    {
+                        text: "• Above diaphragm:\n• Analog—65 to 75 kV range\n• Digital systems—75 to 85 kV range\n• Below diaphragm:\n• Analog—70 to 80 kV range\n• Digital systems—80 to 90 kV range",
+                        trans: "• فوك الحجاب الحاجز:\n• تناظري—نطاق 65 إلى 75 kV\n• أنظمة رقمية—نطاق 75 إلى 85 kV\n• جوة الحجاب الحاجز:\n• تناظري—نطاق 70 إلى 80 kV\n• أنظمة رقمية—نطاق 80 إلى 90 kV"
+                    },
+                    {
+                        type: 'image',
+                        src: 'figure_oblique_ribs_tech.jpg'
+                    },
+                    {
+                        text: "Shielding Shield radiosensitive tissues outside region of interest.",
+                        trans: "التدريع: احمي الأنسجة الحساسة للإشعاع خارج منطقة الاهتمام."
+                    },
+                    {
+                        text: "Patient Position\nErect position is preferred for above diaphragm if patient’s condition allows or supine for below diaphragm.",
+                        trans: "وضعية المريض\nالوضعية الواكفة مفضلة للـ فوك الحجاب الحاجز إذا حالة المريض تسمح أو مستلقي على ظهره للـ جوة الحجاب الحاجز."
+                    },
+                    {
+                        text: "Part Position\n• Rotate patient into 45° posterior or anterior oblique, with affected side closest to IR on posterior oblique and affected side away from IR on anterior oblique. (Rotate spine away from site of injury.)",
+                        trans: "وضعية الجزء\n• دور المريض لـ 45 درجة مائل خلفي أو أمامي، ويا الجانب المصاب أقرب للـ IR بالمائل الخلفي والجانب المصاب بعيد عن IR بالمائل الأمامي. (دور العمود الفقري بعيد عن موقع الإصابة.)"
+                    },
+                    {
+                        text: "• Raise elevated side arm above head; extend opposite arm down and behind patient away from thorax.\n• If recumbent, flex knee of elevated side to help maintain this position.",
+                        trans: "• ارفع ذراع الجانب المرفوع (المعلق) فوك الرأس؛ مد الذراع المقابلة لأسفل وخلف المريض بعيد عن الصدر.\n• إذا مستلقي، اثني ركبة الجانب المرفوع حتى تساعد بالحفاظ على هاي الوضعية."
+                    },
+                    {
+                        text: "• Support body with positioning blocks if needed.\n• Align a plane of the thorax midway between the spine and the lateral margin of thorax on side of interest to CR and to midline of the grid or table/Bucky. (Ensure that side of interest is not cut off.)",
+                        trans: "• اسند الجسم ببلوكات (مساند) وضعيات إذا محتاج.\n• حاذي مستوى من الصدر بالنص بين العمود الفقري والحافة الجانبية للصدر على جانب الاهتمام للـ CR ولخط الوسط للشبكة أو الطاولة/البوكي. (تأكد أن جانب الاهتمام ممقطوع.)"
+                    },
+                    {
+                        text: "CR\n• CR perpendicular to IR, centered midway between lateral margin of ribs and spine",
+                        trans: "الشعاع المركزي (CR)\n• CR عمودي على IR، ممركز بالنص بين الحافة الجانبية للأضلاع والعمود الفقري"
+                    },
+                    {
+                        text: "Above diaphragm\n• CR to level 3 or 4 inches (8 to 10 cm) below jugular notch (T7) (top of IR approximately 1.5 inches [4 cm] above shoulders)",
+                        trans: "فوك الحجاب الحاجز\n• CR لمستوى 3 أو 4 إنش جوة الثلمة الوداجية (T7) (أعلى IR تقريباً 1.5 إنش فوك الأكتاف)"
+                    },
+                    {
+                        text: "Below diaphragm\n• CR to level midway between xiphoid process and lower rib cage (bottom of cassette at about level of iliac crest)",
+                        trans: "جوة الحجاب الحاجز\n• CR لمستوى بالنص بين الناتئ الرهابي والقفص الصدري السفلي (أسفل الكاسيت تقريباً بمستوى العرف الحرقفي)"
+                    },
+                    {
+                        type: 'image',
+                        src: 'figure_oblique_ribs_pos.jpg'
+                    }
+                ]
+            },
+            // Slide 9
+            {
+                content: [
+                    {
+                        text: "Recommended Collimation Collimate to region of interest.\nRespiration Suspend respiration on inspiration for above-diaphragm ribs and on expiration for below-diaphragm ribs.",
+                        trans: "تحديد الشعاع الموصى بيه: حدد الشعاع لمنطقة الاهتمام.\nالتنفس: اقطع التنفس على الشهيق للأضلاع الفوك الحجاب الحاجز وعلى الزفير للأضلاع الجوة الحجاب الحاجز."
+                    },
+                    {
+                        text: "NOTE: To demonstrate the axillary portion of the right ribs, perform a right posterior oblique (RPO) or LAO position. To demonstrate the axillary portion of the left ribs, perform an LPO or RAO position.",
+                        trans: "ملاحظة: حتى توضح الجزء الإبطي من الأضلاع اليمنى، سوي وضعية مائل خلفي أيمن (RPO) أو LAO. حتى توضح الجزء الإبطي من الأضلاع اليسرى، سوي وضعية LPO أو RAO."
+                    },
+                    {
+                        text: "ADDITIONAL COLLIMATED PROJECTION: Some departmental routines include one well-collimated projection of the region of injury taken on a smaller IR (Fig. 10-44).",
+                        trans: "وضعية محددة إضافية: بعض روتينات القسم تتضمن وضعية محددة زين لمنطقة الإصابة مأخوذة على IR أصغر (شكل 10-44)."
+                    },
+                    {
+                        type: 'image',
+                        src: 'figure_oblique_ribs_eval.jpg'
+                    },
+                    {
+                        text: "Evaluation Criteria",
+                        trans: "معايير التقييم",
+                        isSubTitle: true
+                    },
+                    {
+                        text: "Anatomy Demonstrated: • Above-diaphragm ribs: Ribs 1 through 10 should be included and seen above the diaphragm. • Below-diaphragm ribs: Ribs 9 through 12 should be included and seen below the diaphragm; the axillary portion of the ribs under examination is projected without self-superimposition.",
+                        trans: "التشريح الموضح: • الأضلاع الفوك الحجاب الحاجز: الأضلاع 1 لحد 10 لازم تكون مشمولة وتنشاف فوك الحجاب الحاجز. • الأضلاع الجوة الحجاب الحاجز: الأضلاع 9 لحد 12 لازم تكون مشمولة وتنشاف جوة الحجاب الحاجز؛ الجزء الإبطي من الأضلاع قيد الفحص يُسقط بدون تراكب ذاتي."
+                    },
+                    {
+                        text: "Position: • An accurate 45° oblique position should demonstrate the axillary ribs in profile with the spine shifted away from the area of interest. • Collimation to area of interest",
+                        trans: "الوضعية: • وضعية مائلة 45 درجة دقيقة لازم توضح الأضلاع الإبطية بشكل جانبي ويا العمود الفقري مزاح بعيد عن منطقة الاهتمام. • تحديد الشعاع لمنطقة الاهتمام"
+                    },
+                    {
+                        text: "Exposure: • Optimal contrast and density (brightness) to visualize ribs through the lungs and heart shadow or through the dense abdominal organs if below the diaphragm. • No motion, as demonstrated by sharp bony markings",
+                        trans: "التعرض: • تباين وكثافة مثالية حتى تنشاف الأضلاع خلال الرئتين وظل القلب أو خلال أعضاء البطن الكثيفة إذا جوة الحجاب الحاجز. • ماكو حركة، مثل ما موضح بعلامات عظمية حادة"
+                    }
+                ]
+            }
+        ];
+
+        let currentIndex = 0;
+
+        function renderPage() {
+            const container = document.getElementById('contentArea');
+            const data = pages[currentIndex];
+            
+            document.getElementById('pageIndicator').innerText = `${currentIndex + 1} / ${pages.length}`;
+            document.getElementById('prevBtn').disabled = currentIndex === 0;
+            document.getElementById('nextBtn').disabled = currentIndex === pages.length - 1;
+
+            let html = '';
+            
+            data.content.forEach((item, idx) => {
+                if (item.type === 'image') {
+                    html += `
+                        <div class="lecture-image-container">
+                            <img src="${item.src}" alt="Lecture Figure" class="lecture-image">
+                        </div>
+                    `;
+                } else {
+                    let cssClass = "english-paragraph";
+                    if (item.isTitle) cssClass = "title-text";
+                    if (item.isSubTitle) cssClass = "sub-title";
+
+                    const lines = item.text.split('\n');
+                    let formattedBlock = '';
+                    
+                    lines.forEach(line => {
+                        const words = line.split(' ');
+                        let interactiveText = '';
+                        words.forEach(word => {
+                            const cleanWordForLookup = word.replace(/[.,()?!:;“”"°\[\]*\-0-9]/g, '').toLowerCase();
+                            
+                            if (cleanWordForLookup && /[a-z]/i.test(cleanWordForLookup)) {
+                                interactiveText += `<span class="interactive-word" onclick="showWordMeaning('${cleanWordForLookup}', '${word.replace(/'/g, "\\'")}')">${word}</span> `;
+                            } else {
+                                interactiveText += `${word} `; 
+                            }
+                        });
+                        formattedBlock += `<div>${interactiveText}</div>`;
+                    });
+
+                    let transFormatted = item.trans.replace(/\n/g, '<br>');
+
+                    html += `
+                        <div class="text-block">
+                            <div class="${cssClass}">
+                                ${formattedBlock}
+                            </div>
+                            <button class="toggle-trans-btn" onclick="toggleTranslation('trans-${idx}')">
+                                إظهار الترجمة &#11015;
+                            </button>
+                            <div id="trans-${idx}" class="inline-translation">
+                                ${transFormatted}
+                            </div>
+                        </div>
+                    `;
+                }
+            });
+
+            container.innerHTML = html;
+            window.scrollTo(0,0);
+        }
+
+        function toggleTranslation(id) {
+            const el = document.getElementById(id);
+            if (el.style.display === "block") {
+                el.style.display = "none";
+            } else {
+                el.style.display = "block";
+            }
+        }
+
+        let currentWordForAudio = "";
+
+        function showWordMeaning(cleanWord, originalWord) {
+            const translation = dictionary[cleanWord] || "---"; 
+            
+            currentWordForAudio = originalWord.replace(/[.,()?!:;“”"°\[\]*|]/g, '');
+
+            const box = document.getElementById('selectedWordBox');
+            const enSpan = document.getElementById('swEnglish');
+            const arSpan = document.getElementById('swArabic');
+
+            enSpan.innerText = currentWordForAudio; 
+            arSpan.innerText = translation;
+
+            const overlay = document.getElementById('sheetOverlay');
+            overlay.classList.add('active');
+        }
+
+        function playAudio() {
+            if (currentWordForAudio) {
+                const utterance = new SpeechSynthesisUtterance(currentWordForAudio);
+                utterance.lang = 'en-US'; 
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+
+        function closeSheet(e) {
+            if (e.target.id === 'sheetOverlay') {
+                const overlay = document.getElementById('sheetOverlay');
+                overlay.classList.remove('active');
+            }
+        }
+
+        function changePage(dir) {
+            currentIndex += dir;
+            renderPage();
+        }
+
+        renderPage();
+
+    </script>
+</body>
+</html>
